@@ -1,0 +1,103 @@
+<html>
+    <head>
+        <link rel="icon" type="image/png" href="StopWatch-remove-background.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StopWatch</title>
+        <meta charset="UTF-8">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+
+    <body style="text-align:center;">
+<br>
+<br>
+<br>
+ <div id="div1" style="font-size: 50px;">
+00:00:00
+ </div>       
+
+ <br>
+<button id="btn_start" class="btn btn-success" onclick="start()">START</button>
+<button id="btn_stop" class="btn btn-danger" onclick="stop()" disabled>STOP</button>
+<button id="btn_reset" class="btn btn-warning" onclick="reset()" disabled>RESET</button>
+
+
+
+
+
+<script>
+
+var s = 0;
+var m = 0;
+var h = 0;
+
+var flag_start = false;
+var timer1;
+
+function Mehrdad() {
+    s = s + 1;
+
+    if (s > 59) {
+        m = m + 1;
+        s = 0;
+    }
+
+    if (m > 59) {
+        h = h + 1;
+        m = 0;
+    }
+
+    if (h > 23) {
+        h = 0;
+    }
+
+    // Add leading zeros
+    let hours = String(h).padStart(2, "0");
+    let minutes = String(m).padStart(2, "0");
+    let seconds = String(s).padStart(2, "0");
+
+    let time = hours + ":" + minutes + ":" + seconds;
+
+    document.getElementById("div1").textContent = time;
+}
+
+function start() {
+    if (flag_start == false) {
+        flag_start = true;
+
+        timer1 = setInterval(Mehrdad, 1000);
+
+        document.getElementById("btn_start").disabled = true;
+        document.getElementById("btn_stop").disabled = false;
+        document.getElementById("btn_reset").disabled = false;
+    }
+}
+
+function stop() {
+    clearInterval(timer1);
+    flag_start = false;
+
+    document.getElementById("btn_start").disabled = false;
+    document.getElementById("btn_stop").disabled = true;
+}
+
+function reset() {
+    stop();
+
+    s = 0;
+    m = 0;
+    h = 0;
+
+    document.getElementById("div1").textContent = "00:00:00";
+
+    document.getElementById("btn_start").disabled = false;
+    document.getElementById("btn_stop").disabled = true;
+    document.getElementById("btn_reset").disabled = true;
+}
+
+</script>
+
+    </body>
+
+
+    
+</html>
